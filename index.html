@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MANSK BUS DRAW DEMO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f7;font-family:Arial,sans-serif;color:#17243a}
+header{background:#142b46;color:white;padding:24px 18px;text-align:center}
+h1{margin:0;font-size:27px;letter-spacing:1px}header p{color:#ffd54a;font-weight:bold;margin:8px 0 0}
+main{max-width:520px;margin:18px auto;padding:0 14px}.panel{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 16px #10243a12}
+.demo{display:inline-block;background:#e6f7ed;color:#13733b;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.ticket{background:linear-gradient(135deg,#142b46,#24547b);color:white;border-radius:14px;padding:20px}
+.ticket strong{font-size:27px;display:block;margin:10px 0}.ticket small{color:#ffe078}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:17px;margin:10px 0}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#e4a900;color:#17243a;font-weight:bold;font-size:16px}
+.stats{display:flex;gap:12px}.stat{flex:1;background:#f1f5f9;padding:14px;border-radius:10px}.stat b{font-size:25px;display:block}
+#result{margin-top:12px;padding:12px;border-radius:9px;background:#edf7ef;display:none}
+footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+</style></head>
+<body>
+<header><h1>MANSK BUS DRAW</h1><p>ANDROID DEMO APPLICATION</p></header>
+<main>
+<div class="panel"><span class="demo">DEMO ONLY · NOT FOR SALE</span>
+<div class="ticket" style="margin-top:14px"><small>MANSK BUS DRAW</small><strong>Ticket No. 0001</strong>
+<p>Sample ticket preview</p><small>Sample price: Rs. 10,000</small></div></div>
+<div class="panel"><h3>ටිකට් අංකය පරීක්ෂා කරන්න</h3>
+<input id="ticket" maxlength="4" inputmode="numeric" placeholder="උදා: 0001">
+<button onclick="checkTicket()">පරීක්ෂා කරන්න</button><div id="result"></div>
+</div>
+<div class="panel"><h3>Demo Admin Summary</h3><div class="stats">
+<div class="stat"><b>1,000</b><small>Demo tickets</small></div>
+<div class="stat"><b>0</b><small>Demo sold</small></div></div></div>
+<div class="panel"><b>සටහන</b><p>මෙය පරීක්ෂණ ආදර්ශයක් පමණි. සැබෑ ටිකට් විකිණීමක්, ගෙවීමක්, QR තහවුරු කිරීමක් හෝ දිනුම් ඇදීමක් සිදු නොවේ. නීතිමය අවසර ලැබෙන තුරු මුදල් ගනුදෙනු සක්‍රිය නොකරන්න.</p></div>
+</main><footer>MANSK BUS DRAW · DEMO VERSION 1.0</footer>
+<script>
+function checkTicket(){let v=document.getElementById('ticket').value.trim();let r=document.getElementById('result');
+r.style.display='block'; if(/^\d{1,4}$/.test(v)){r.textContent='Ticket '+v.padStart(4,'0')+' — Demo sample only. Not a valid ticket.'}
+else{r.textContent='කරුණාකර අංක 1–4ක් ඇතුළත් කරන්න.'}}
+</script></body></html>
